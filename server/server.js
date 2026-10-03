@@ -23,7 +23,18 @@ app.use(cors());
 app.use(express.json());
 
 // Serve Static Frontend Assets & Uploads
-app.use(express.static(path.join(__dirname, "../client/dist")));
+const fs = require("fs");
+const possibleDistPaths = [
+  path.join(__dirname, "../client/dist"),
+  path.join(__dirname, "dist"),
+  path.join(process.cwd(), "client/dist"),
+  path.join(process.cwd(), "dist")
+];
+
+const distFolder = possibleDistPaths.find(p => fs.existsSync(path.join(p, "index.html"))) || path.join(__dirname, "../client/dist");
+console.log(`📦 Serving Frontend Static files from: ${distFolder}`);
+
+app.use(express.static(distFolder));
 app.use("/public", express.static(path.join(__dirname, "public")));
 
 // Mount API Routes
@@ -44,9 +55,11 @@ app.get("/api/health", (req, res) => {
 
 // Single Page Application Fallback for React Router
 app.get("*", (req, res) => {
-  const indexPath = path.join(__dirname, "../client/dist/index.html");
-  if (require("fs").existsSync(indexPath)) {
-    return res.sendFile(indexPath);
+  for (const p of possibleDistPaths) {
+    const indexPath = path.join(p, "index.html");
+    if (fs.existsSync(indexPath)) {
+      return res.sendFile(indexPath);
+    }
   }
   return res.json({
     message: "FORTUNE MERN Backend Running. Please build or start the React client in client/ directory.",
