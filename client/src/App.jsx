@@ -14,7 +14,6 @@ import ChartsModal from './components/ChartsModal';
 import AuthModal from './components/AuthModal';
 import NotificationsModal from './components/NotificationsModal';
 import HowToPlayModal from './components/HowToPlayModal';
-import AdminDashboardView from './components/AdminDashboardView';
 
 import {
   Sparkles,
@@ -117,7 +116,10 @@ export default function App() {
         onOpenCharts={() => handleOpenChart('KALYAN')}
         onOpenHowToPlay={() => setActiveModal('rules')}
         onOpenNotifications={() => setActiveModal('notifs')}
-        onOpenAdmin={() => setActiveModal('admin')}
+        onOpenAdmin={() => {
+          window.history.pushState({}, '', '/admin');
+          window.dispatchEvent(new Event('popstate'));
+        }}
         unreadNotifsCount={unreadNotifs}
       />
 
@@ -261,6 +263,13 @@ export default function App() {
             >
               Rates & Rules
             </button>
+            <a
+              href="/admin"
+              className="text-slate-700 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 font-bold flex items-center gap-1"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
+              <span>Admin Portal</span>
+            </a>
           </div>
         </div>
       </footer>
@@ -341,10 +350,6 @@ export default function App() {
 
       {activeModal === 'rules' && (
         <HowToPlayModal onClose={() => setActiveModal(null)} />
-      )}
-
-      {activeModal === 'admin' && (
-        <AdminDashboardView onClose={() => setActiveModal(null)} />
       )}
 
     </div>
