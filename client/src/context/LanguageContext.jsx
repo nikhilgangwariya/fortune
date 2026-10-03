@@ -1,0 +1,216 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+const LanguageContext = createContext(null);
+
+export const LANGUAGES = [
+  { code: 'en', name: 'English', native: 'English' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు' },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা' }
+];
+
+const TRANSLATIONS = {
+  en: {
+    app_name: 'FORTUNE',
+    tagline: "India's Premier Online Matka & Casino Platform",
+    home: 'Home',
+    passbook: 'Passbook',
+    wallet: 'Wallet',
+    charts: 'Charts',
+    support: 'Support',
+    how_to_play: 'Rates & Rules',
+    admin_panel: 'Admin Panel',
+    login: 'Login',
+    register: 'Register',
+    logout: 'Logout',
+    deposit: 'Add Cash',
+    withdraw: 'Withdraw',
+    balance: 'Balance',
+    running: 'Bidding Open',
+    closed: 'Closed',
+    play_game: 'Play Game',
+    open_pana: 'Open Pana',
+    jodi: 'Jodi',
+    close_pana: 'Close Pana',
+    declared: 'Declared',
+    pending: 'Pending',
+    all_bets: 'All Bets',
+    pending_bets: 'Pending Bets',
+    declared_bets: 'Declared Bets',
+    single_digit: 'Single Digit',
+    jodi_digit: 'Jodi Digit',
+    single_pana: 'Single Pana',
+    double_pana: 'Double Pana',
+    triple_pana: 'Triple Pana',
+    half_sangam: 'Half Sangam',
+    full_sangam: 'Full Sangam',
+    place_bet: 'Place Bet',
+    total_amount: 'Total Amount',
+    enter_digit: 'Enter Number',
+    enter_amount: 'Enter Points (₹)',
+    session_open: 'Open Session',
+    session_close: 'Close Session',
+    no_bets_found: 'No bets found',
+    welcome_bonus_msg: '₹30 Free Welcome Bonus on Sign Up!',
+    fast_dpboss_results: '100% Fastest 24x7 DPBoss Live Results'
+  },
+  hi: {
+    app_name: 'FORTUNE',
+    tagline: 'भारत का सबसे प्रीमियम ऑनलाइन मटका प्लेटफॉर्म',
+    home: 'होम',
+    passbook: 'पासबुक',
+    wallet: 'वॉलेट',
+    charts: 'चार्ट्स',
+    support: 'सपोर्ट',
+    how_to_play: 'भाव और नियम',
+    admin_panel: 'एडमिन पैनल',
+    login: 'लॉग इन',
+    register: 'रजिस्टर',
+    logout: 'लॉग आउट',
+    deposit: 'पैसे जोड़ें',
+    withdraw: 'निकासी',
+    balance: 'बैलेंस',
+    running: 'बिडिंग चालू',
+    closed: 'बंद है',
+    play_game: 'गेम खेलें',
+    open_pana: 'ओपन पाना',
+    jodi: 'जोड़ी',
+    close_pana: 'क्लोज पाना',
+    declared: 'डिक्लेयर',
+    pending: 'पेंडिंग',
+    all_bets: 'सभी बेट्स',
+    pending_bets: 'पेंडिंग बेट्स',
+    declared_bets: 'डिक्लेयर बेट्स',
+    single_digit: 'सिंगल अंक',
+    jodi_digit: 'जोड़ी अंक',
+    single_pana: 'सिंगल पाना',
+    double_pana: 'डबल पाना',
+    triple_pana: 'ट्रिपल पाना',
+    half_sangam: 'हाफ संगम',
+    full_sangam: 'फुल संगम',
+    place_bet: 'बेट लगाएं',
+    total_amount: 'कुल राशि',
+    enter_digit: 'नंबर डालें',
+    enter_amount: 'पॉइंट्स डालें (₹)',
+    session_open: 'ओपन सेशन',
+    session_close: 'क्लोज सेशन',
+    no_bets_found: 'कोई बेट उपलब्ध नहीं है',
+    welcome_bonus_msg: 'साइन अप करने पर ₹30 का फ्री वेलकम बोनस!',
+    fast_dpboss_results: '100% सबसे तेज 24x7 DPBOSS लाइव रिजल्ट्स'
+  },
+  mr: {
+    app_name: 'FORTUNE',
+    tagline: 'भारतातील सर्वात प्रीमियम ऑनलाइन मटका प्लॅटफॉर्म',
+    home: 'होम',
+    passbook: 'पासबुक',
+    wallet: 'वॉलेट',
+    charts: 'चार्ट्स',
+    support: 'सपोर्ट',
+    how_to_play: 'दर आणि नियम',
+    admin_panel: 'अ‍ॅडमिन पॅनेल',
+    login: 'लॉगिन',
+    register: 'नोंदणी',
+    logout: 'लॉगआउट',
+    deposit: 'पैसे जोडा',
+    withdraw: 'पैसे काढा',
+    balance: 'शिल्लक',
+    running: 'सुरू आहे',
+    closed: 'बंद आहे',
+    play_game: 'खेळा',
+    open_pana: 'ओपन पाना',
+    jodi: 'जोडी',
+    close_pana: 'क्लोज पाना',
+    declared: 'जाहीर झाले',
+    pending: 'प्रलंबित',
+    all_bets: 'सर्व बेट्स',
+    pending_bets: 'प्रलंबित बेट्स',
+    declared_bets: 'निकाल लागलेले बेट्स',
+    single_digit: 'सिंगल अंक',
+    jodi_digit: 'जोडी अंक',
+    single_pana: 'सिंगल पाना',
+    double_pana: 'डबल पाना',
+    triple_pana: 'ट्रिपल पाना',
+    half_sangam: 'हाफ संगम',
+    full_sangam: 'फुल संगम',
+    place_bet: 'बेट लावा',
+    total_amount: 'एकूण रक्कम',
+    enter_digit: 'अंक टाका',
+    enter_amount: 'पॉइंट्स टाका (₹)',
+    session_open: 'ओपन सेशन',
+    session_close: 'क्लोज सेशन',
+    no_bets_found: 'कोणतीही बेट आढळली नाही',
+    welcome_bonus_msg: 'खाते उघडल्यास ₹30 मोफत वेलकम बोनस!',
+    fast_dpboss_results: '100% सर्वात वेगवान 24x7 DPBOSS थेट निकाल'
+  },
+  gu: {
+    app_name: 'FORTUNE',
+    tagline: 'ભારતનું સૌથી પ્રીમિયમ ઓનલાઇન મટકા પ્લેટફોર્મ',
+    home: 'હોમ',
+    passbook: 'પાસબુક',
+    wallet: 'વોલેટ',
+    charts: 'ચાર્ટ્સ',
+    support: 'સપોર્ટ',
+    how_to_play: 'ભાવ અને નિયમો',
+    admin_panel: 'એડમિન પેનલ',
+    login: 'લૉગિન',
+    register: 'રજીસ્ટર',
+    logout: 'લૉગઆઉટ',
+    deposit: 'પૈસા ઉમેરો',
+    withdraw: 'ઉપાડો',
+    balance: 'બેલેન્સ',
+    running: 'ચાલુ છે',
+    closed: 'બંધ છે',
+    play_game: 'ગેમ રમો',
+    open_pana: 'ઓપન પાના',
+    jodi: 'જોડી',
+    close_pana: 'ક્લોઝ પાના',
+    declared: 'જાહેર થયું',
+    pending: 'પેન્ડિંગ',
+    all_bets: 'બધી બેટ્સ',
+    pending_bets: 'પેન્ડિંગ બેટ્સ',
+    declared_bets: 'જાહેર બેટ્સ',
+    single_digit: 'સિંગલ અંક',
+    jodi_digit: 'જોડી અંક',
+    single_pana: 'સિંગલ પાના',
+    double_pana: 'ડબલ પાના',
+    triple_pana: 'ટ્રિપલ પાના',
+    half_sangam: 'હાફ સંગમ',
+    full_sangam: 'ફુલ સંગમ',
+    place_bet: 'બેટ લગાવો',
+    total_amount: 'કુલ રકમ',
+    enter_digit: 'અંક નાખો',
+    enter_amount: 'પોઈન્ટ્સ નાખો (₹)',
+    session_open: 'ઓપન સેશન',
+    session_close: 'ક્લોઝ સેશન',
+    no_bets_found: 'કોઈ બેટ મળી નથી',
+    welcome_bonus_msg: 'સાઇન અપ પર ₹30 ફ્રી વેલકમ બોનસ!',
+    fast_dpboss_results: '100% સૌથી ઝડપી 24x7 DPBOSS લાઈવ પરિણામ'
+  }
+};
+
+export function LanguageProvider({ children }) {
+  const [lang, setLang] = useState(() => {
+    return localStorage.getItem('sara_lang') || 'en';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('sara_lang', lang);
+  }, [lang]);
+
+  const t = (key) => {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    return dict[key] || TRANSLATIONS.en[key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, t, languages: LANGUAGES }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export const useLang = () => useContext(LanguageContext);

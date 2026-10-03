@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fortune-mern-platform
+    runtime: node
+    plan: free
+    buildCommand: npm run install-all && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        value: mongodb+srv://nikhilgangwariya1:fortune123@cluster0.b4ioqsf.mongodb.net/fortune?retryWrites=true&w=majority&appName=Cluster0

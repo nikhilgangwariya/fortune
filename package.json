@@ -1,0 +1,23 @@
+{
+  "name": "fortune-mern-platform",
+  "version": "1.0.0",
+  "description": "FORTUNE - Premier Matka & Royal Gaming MERN Stack Platform with Live DPBoss Results",
+  "main": "server/server.js",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.4"
+  },
+  "keywords": ["fortune", "matka", "gaming", "react", "express", "mongodb", "dpboss"],
+  "author": "Fortune Team",
+  "license": "ISC"
+}
