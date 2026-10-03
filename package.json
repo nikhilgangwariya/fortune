@@ -4,8 +4,9 @@
   "description": "FORTUNE - Premier Matka & Royal Gaming MERN Stack Platform with Live DPBoss Results",
   "main": "server/server.js",
   "scripts": {
+    "render-build": "npm install && npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "build": "npm run render-build",
     "install-all": "npm install && npm install --prefix server && npm install --prefix client",
-    "build": "npm run build --prefix client",
     "start": "node server/server.js",
     "server": "node server/server.js",
     "client": "npm run dev --prefix client",
